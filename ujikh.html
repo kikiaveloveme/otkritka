@@ -1,0 +1,735 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>для Алиночки ❤️</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: linear-gradient(145deg, #2a1a24 0%, #3d2a33 40%, #2e1e28 100%);
+            font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: flex-start;
+            min-height: 100vh;
+            padding: 2rem 1rem;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        /* Размытые сердечки на фоне */
+        body::before {
+            content: '❤️❤️❤️❤️❤️❤️❤️❤️❤️❤️❤️❤️❤️❤️❤️❤️❤️❤️❤️❤️❤️❤️❤️❤️❤️❤️❤️❤️❤️❤️';
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            pointer-events: none;
+            font-size: 80px;
+            color: rgba(255, 150, 180, 0.15);
+            white-space: pre-wrap;
+            word-break: break-word;
+            line-height: 1.2;
+            letter-spacing: 30px;
+            text-align: center;
+            filter: blur(25px) drop-shadow(0 0 15px rgba(255, 120, 160, 0.2));
+            animation: floatHearts 25s linear infinite;
+            transform: rotate(-5deg) scale(1.2);
+            z-index: 0;
+        }
+
+        body::after {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            pointer-events: none;
+            background: radial-gradient(circle at 30% 50%, rgba(255, 200, 220, 0.1) 0%, transparent 40%),
+                        radial-gradient(circle at 80% 70%, rgba(255, 180, 200, 0.1) 0%, transparent 50%),
+                        radial-gradient(circle at 20% 80%, rgba(255, 160, 190, 0.1) 0%, transparent 30%);
+            animation: glowPulse 8s ease-in-out infinite;
+            z-index: 0;
+        }
+
+        @keyframes floatHearts {
+            0% {
+                transform: rotate(-5deg) scale(1.2) translateY(0);
+                opacity: 0.5;
+            }
+            50% {
+                transform: rotate(-3deg) scale(1.3) translateY(-30px);
+                opacity: 0.8;
+            }
+            100% {
+                transform: rotate(-5deg) scale(1.2) translateY(0);
+                opacity: 0.5;
+            }
+        }
+
+        @keyframes glowPulse {
+            0%, 100% { opacity: 0.3; }
+            50% { opacity: 0.6; }
+        }
+
+        .container {
+            max-width: 500px;
+            width: 100%;
+            position: relative;
+            z-index: 2;
+        }
+
+        .header {
+            margin-bottom: 3rem;
+            text-shadow: 0 2px 20px rgba(255, 120, 160, 0.5);
+        }
+
+        .header h1 {
+            font-size: 2.2rem;
+            font-weight: 500;
+            letter-spacing: -0.02em;
+            color: #ffd9e8;
+            line-height: 1.2;
+        }
+
+        .header h1 span {
+            display: block;
+            font-weight: 300;
+            color: #e6b8cc;
+            font-size: 1.4rem;
+            margin-top: 0.2rem;
+            text-shadow: 0 1px 10px rgba(255, 255, 255, 0.3);
+        }
+
+        .message {
+            font-size: 1rem;
+            line-height: 1.5;
+            color: #ffd9e8;
+            border-left: 2px solid #ff99bb;
+            padding-left: 1.2rem;
+            margin: 2rem 0 2.5rem 0;
+            font-weight: 350;
+            background: rgba(30, 20, 25, 0.4);
+            backdrop-filter: blur(2px);
+            border-radius: 0 12px 12px 0;
+        }
+
+        .grid {
+            display: flex;
+            flex-direction: column;
+            gap: 1.2rem;
+            margin-bottom: 3rem;
+        }
+
+        .photo-card {
+            background: rgba(45, 35, 40, 0.7);
+            backdrop-filter: blur(8px);
+            border-radius: 24px;
+            overflow: hidden;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.3), 0 0 20px rgba(255, 120, 160, 0.3);
+            transition: all 0.3s ease;
+            cursor: pointer;
+            border: 1px solid rgba(255, 200, 220, 0.2);
+        }
+
+        .photo-card:hover {
+            transform: scale(1.02);
+            box-shadow: 0 12px 30px rgba(0,0,0,0.4), 0 0 30px rgba(255, 100, 150, 0.6);
+            border: 1px solid rgba(255, 200, 220, 0.4);
+        }
+
+        .photo-card:active {
+            transform: scale(0.99);
+        }
+
+        .photo-container {
+            width: 100%;
+            background-color: #33262e;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.9rem;
+            color: #b28b99;
+            transition: background-color 0.3s;
+            aspect-ratio: 4 / 5;
+        }
+
+        .photo-container img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            transition: opacity 0.3s;
+        }
+
+        .caption {
+            padding: 1rem 1.2rem 1.2rem 1.2rem;
+            background: rgba(40, 30, 35, 0.8);
+            backdrop-filter: blur(4px);
+            border-top: 1px solid rgba(255, 150, 180, 0.2);
+        }
+
+        .caption .date {
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+            color: #e6b8cc;
+            margin-bottom: 0.2rem;
+        }
+
+        .caption .place {
+            font-size: 1.1rem;
+            font-weight: 450;
+            color: #ffd9e8;
+        }
+
+        /* Блок с букетом */
+        .bouquet-section {
+            margin: 4rem 0 2rem 0;
+            text-align: center;
+            opacity: 0;
+            animation: fadeInUp 1.2s ease forwards;
+            animation-delay: 0.3s;
+            background: rgba(40, 30, 35, 0.5);
+            backdrop-filter: blur(5px);
+            padding: 2rem;
+            border-radius: 50px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3), 0 0 20px rgba(255, 120, 160, 0.3);
+            border: 1px solid rgba(255, 200, 220, 0.15);
+        }
+
+        .bouquet {
+            font-size: 5rem;
+            line-height: 1;
+            margin-bottom: 1rem;
+            filter: drop-shadow(0 8px 15px rgba(255, 80, 130, 0.4));
+            display: inline-block;
+            animation: softSway 4s ease-in-out infinite;
+            transform-origin: bottom center;
+        }
+
+        .bouquet-message {
+            font-size: 1.1rem;
+            color: #ffd9e8;
+            letter-spacing: 0.01rem;
+            margin-top: 0.5rem;
+            font-weight: 350;
+            line-height: 1.6;
+            max-width: 450px;
+            margin-left: auto;
+            margin-right: auto;
+            white-space: pre-line;
+            text-shadow: 0 1px 5px rgba(0,0,0,0.3);
+        }
+
+        .bouquet-message .small {
+            font-size: 0.9rem;
+            color: #e6b8cc;
+            margin-top: 1rem;
+            font-style: italic;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(15px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes softSway {
+            0% { transform: rotate(0deg); }
+            25% { transform: rotate(2deg); }
+            75% { transform: rotate(-2deg); }
+            100% { transform: rotate(0deg); }
+        }
+
+        /* БЛОК С КНОПКАМИ-ВАЛЕНТИНКАМИ */
+        .valentine-section {
+            text-align: center;
+            margin: 3rem 0 4rem 0;
+            padding: 2rem 0;
+            border-top: 1px dashed rgba(255, 150, 180, 0.4);
+            border-bottom: 1px dashed rgba(255, 150, 180, 0.4);
+            background: rgba(30, 20, 25, 0.3);
+            backdrop-filter: blur(3px);
+            border-radius: 60px;
+        }
+
+        .valentine-question {
+            font-size: 1.3rem;
+            color: #ffd9e8;
+            margin-bottom: 2rem;
+            font-weight: 400;
+            letter-spacing: -0.01em;
+            text-shadow: 0 2px 10px rgba(255, 100, 150, 0.5);
+        }
+
+        .buttons-container {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            align-items: center;
+            flex-wrap: wrap;
+            position: relative;
+            min-height: 80px;
+        }
+
+        .btn-yes, .btn-no, .btn-yes2 {
+            font-family: inherit;
+            font-size: 1.2rem;
+            padding: 0.8rem 2rem;
+            border: none;
+            border-radius: 40px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: 450;
+            letter-spacing: 0.02rem;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.3), 0 0 15px rgba(255, 100, 150, 0.3);
+            min-width: 120px;
+        }
+
+        .btn-yes, .btn-yes2 {
+            background: rgba(255, 150, 180, 0.9);
+            color: #2a1a24;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            backdrop-filter: blur(2px);
+        }
+
+        .btn-yes:hover, .btn-yes2:hover {
+            background: rgba(255, 130, 170, 0.9);
+            transform: scale(1.02);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.4), 0 0 25px rgba(255, 80, 140, 0.6);
+        }
+
+        .btn-no {
+            background: rgba(80, 60, 70, 0.9);
+            color: #ffd9e8;
+            border: 1px solid rgba(255, 200, 220, 0.2);
+            backdrop-filter: blur(2px);
+        }
+
+        .btn-no:hover {
+            background: rgba(100, 70, 85, 0.9);
+            transform: scale(0.95);
+        }
+
+        /* КОНТЕЙНЕР ДЛЯ GIF */
+        .gif-container {
+            margin-top: 2rem;
+            padding: 1.5rem;
+            background: rgba(40, 30, 35, 0.7);
+            backdrop-filter: blur(8px);
+            border-radius: 40px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.4), 0 0 25px rgba(255, 120, 160, 0.3);
+            display: none;
+            animation: fadeInUp 0.5s ease;
+            border: 1px solid rgba(255, 200, 220, 0.2);
+        }
+
+        .gif-container.show {
+            display: block;
+        }
+
+        .gif-placeholder {
+            width: 100%;
+            aspect-ratio: 1 / 1;
+            background: #33262e;
+            border-radius: 24px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+            gap: 0.8rem;
+            color: #e6b8cc;
+            font-size: 0.9rem;
+            text-align: center;
+            padding: 1rem;
+            box-shadow: inset 0 0 30px rgba(255, 150, 180, 0.2);
+        }
+
+        .gif-placeholder span {
+            font-size: 2rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .gif-message {
+            font-size: 1.2rem;
+            color: #ffd9e8;
+            margin: 1rem 0 0.5rem;
+        }
+
+        .gif-sub {
+            font-size: 0.9rem;
+            color: #e6b8cc;
+        }
+
+        .footer {
+            text-align: right;
+            margin-top: 2rem;
+            padding-top: 1.5rem;
+            border-top: 1px solid rgba(255, 150, 180, 0.3);
+            color: #e6b8cc;
+            font-size: 0.8rem;
+            letter-spacing: 0.02rem;
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background-color: rgba(0,0,0,0.95);
+            backdrop-filter: blur(8px);
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+            cursor: pointer;
+            padding: 1rem;
+        }
+
+        .modal.active {
+            display: flex;
+        }
+
+        .modal img {
+            max-width: 95%;
+            max-height: 90%;
+            object-fit: contain;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.5);
+            border-radius: 4px;
+        }
+
+        .placeholder {
+            aspect-ratio: 4 / 5;
+            background: #eae7e3;
+            width: 100%;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>
+                Для моей любимой алиночки❤️❤️❤️
+                <span>наши с тобой моменты за весь год</span>
+            </h1>
+        </div>
+
+        <div class="message">
+            тут я нашел очень важные для меня фото, <br>которые согревают меня в трудную минуту
+        </div>
+
+        <div class="grid" id="photo-grid"></div>
+
+        <!-- БУКЕТ И ТРОГАТЕЛЬНЫЙ ТЕКСТ -->
+        <div class="bouquet-section">
+            <div class="bouquet">
+                🌷🌷🌷
+            </div>
+            <div class="bouquet-message">
+                Алиночка, я очень благодарен тебе за все, что у меня есть.
+                Благодарен тебе за то, что каждый день у меня самый лучший, потому что в нем есть ты.
+                И знаешь, с тобой я наконец понял, что значит чувствовать себя дома.
+                Не там, где вещи, а там, где тебя ждут и принимают таким, какой есть. 
+                
+                Я хочу подарить тебе пускай и через интернет, но подарить скромных 3 розочки.
+                Спасибо, что ты есть родная моя, люблю тебя безумно сильно солнышко
+                ❤️❤️❤️
+                <div class="small">с любовью, твой любимый контакт "Владик"❤️❤️❤️</div>
+            </div>
+        </div>
+
+        <!-- БЛОК С ВАЛЕНТИНКОЙ -->
+        <div class="valentine-section">
+            <div class="valentine-question">
+                Алиночка, будешь моей валентинкой? 💌
+            </div>
+            
+            <div class="buttons-container" id="buttonsContainer">
+                <button class="btn-yes" onclick="showGif()">Да!!!</button>
+                <button class="btn-no" id="noBtn" 
+                    onmouseover="moveButton(this)" 
+                    onclick="replaceNoWithYes()"
+                    ontouchstart="replaceNoWithYes()">Нет</button>
+            </div>
+
+            <!-- КОНТЕЙНЕР ДЛЯ GIF -->
+            <div id="gifContainer" class="gif-container">
+                <div class="gif-placeholder" id="gifPlaceholder">
+                    <span>🎁</span>
+                    <!-- ⚠️ СЮДА ВСТАВЬ СВОЮ GIF ⚠️ -->
+                    <img src="img/love.gif" style="width:100%; border-radius:20px; cursor:pointer;" onclick="openModal(this.src)">
+                </div>
+                <div class="gif-message">
+                    обнимашки с алиночкой!!!
+                </div>
+                <div class="gif-sub">
+                    · я люблю тебя очень сильно родная!!! ·
+                </div>
+            </div>
+        </div>
+
+        <div class="footer">
+            · для алиночки 14.02.2026 ·
+        </div>
+    </div>
+
+    <div class="modal" id="modal" onclick="this.classList.remove('active')">
+        <img id="modal-img" src="" alt="">
+    </div>
+
+    <script>
+        const images = [
+            {
+                src: 'img/1.jpg',
+                date: 'Февраль 2026',
+                place: 'Здесь мы пьем бабл ти и играем в nintendo switch. Было очень круто Зайка!!!'
+            },
+            {
+                src: 'img/2.jpg',
+                date: 'февраль 2026',
+                place: 'А здесь мы вместе снимаем все новогоднее с Алиночкой'
+            },
+            {
+                src: 'img/3.jpg',
+                date: 'январь 2026',
+                place: 'А это наш с тобой первый год!!! Тогда было просто супер!!! Ты очень красивая зайка❤️❤️❤️'
+            },
+            {
+                src: 'img/4.jpg',
+                date: 'декабрь 2025',
+                place: 'Тут мы отмечали новый год и смотрели последнюю серию осд😢'
+            },
+            {
+                src: 'img/5.jpg',
+                date: 'декабрь 2025',
+                place: 'А тут мы гуляли по талисману и я купил всяких вкусняшек:)'
+            },
+            {
+                src: 'img/6.jpg',
+                date: 'декабрь 2025',
+                place: 'Я тебе сделал букетик из атласных лент, помню как ты говорила что никогда от меня не получишь это, а у меня тогда была готова половина хахахаха'
+            },
+            {
+                src: 'img/7.jpg',
+                date: 'декабрь 2025',
+                place: 'А тут нас твоя мама пустила домой и мы с тобой играли в nintendo switch, МНЕ ОЧЕНЬ ПОНРАВИЛОСЬ!!!'
+            },
+            {
+                src: 'img/8.jpg',
+                date: 'ноябрь 2025',
+                place: 'А тут мы с тобой сходили в харучу и купили бабл ти таро!!! было очень вкусно зайка моя, я буду ходить в бабл ти только с тобой💋💋💋'
+            },
+            {
+                src: 'img/9.jpg',
+                date: 'ноябрь 2025',
+                place: 'О, а тут я тот кто есть на самом деле :)'
+            },
+            {
+                src: 'img/10.jpg',
+                date: 'ноябрь 2025',
+                place: 'Моня, НУ КАК ТАК ТО А'
+            },
+            {
+                src: 'img/11.jpg',
+                date: 'ноябрь 2025',
+                place: 'Какая ты тут красивая , Алиночка😍'
+            },
+            {
+                src: 'img/12.jpg',
+                date: 'ноябрь 2025',
+                place: 'А тут можете меня Настенька называть, или как там в меме, забыл'
+            },
+            {
+                src: 'img/13.jpg',
+                date: 'октябрь 2025',
+                place: 'О эта кото-деревня, помню как вчера'
+            },
+            {
+                src: 'img/14.jpg',
+                date: 'Октябрь 2026',
+                place: 'А тут мы уже на работе'
+            },
+            {
+                src: 'img/15.jpg',
+                date: 'Сентябрь 2025',
+                place: 'Ну мяу'
+            },
+            {
+                src: 'img/16.jpg',
+                date: 'сентябрь 2025',
+                place: 'А тут мы сидим на Зените'
+            },
+            {
+                src: 'img/17.jpg',
+                date: 'Сентябрь 2025',
+                place: 'А тут мы купили рыбку твоей бабуле'
+            },
+            {
+                src: 'img/18.jpg',
+                date: 'сентябрь 2025',
+                place: 'а мы тут сфоткались в фотобудке'
+            },
+            {
+                src: 'img/19.jpg',
+                date: 'август 2025',
+                place: 'МЫ В НАСАХ!!!'
+            },
+            {
+                src: 'img/20.jpg',
+                date: 'август 2025',
+                place: 'Бургер Хелло китти и стаканчики!!!'
+            },
+            {
+                src: 'img/21.jpg',
+                date: 'август 2025',
+                place: 'А тут мы ходили в еще кусочек'
+            },
+            {
+                src: 'img/22.jpg',
+                date: 'август 2025',
+                place: 'А тут ты поняла что я ем как не в себя'
+            },
+            // {
+            //     src: 'images/photo23.jpg',
+            //     date: 'ноябрь 2026',
+            //     place: '☕ согревающий напиток'
+            // },
+            // {
+            //     src: 'images/photo24.jpg',
+            //     date: 'декабрь 2026',
+            //     place: '❄️ снегопад'
+            // },
+            // {
+            //     src: 'images/photo25.jpg',
+            //     date: 'январь 2027',
+            //     place: '⛸️ каток'
+            // },
+            // {
+            //     src: 'images/photo26.jpg',
+            //     date: 'февраль 2027',
+            //     place: '💝 подарок'
+            // },
+            // {
+            //     src: 'images/photo27.jpg',
+            //     date: 'март 2027',
+            //     place: '🌙 лунная ночь'
+            // },
+            // {
+            //     src: 'images/photo28.jpg',
+            //     date: 'апрель 2027',
+            //     place: '✨ звезды'
+            // }
+        ];
+
+        function renderGrid() {
+            const grid = document.getElementById('photo-grid');
+            grid.innerHTML = '';
+
+            images.forEach((item) => {
+                const card = document.createElement('div');
+                card.className = 'photo-card';
+                card.setAttribute('onclick', `openModal('${item.src}')`);
+
+                const imgContainer = document.createElement('div');
+                imgContainer.className = 'photo-container';
+
+                const img = document.createElement('img');
+                img.src = item.src;
+                img.alt = item.place;
+                img.loading = 'lazy';
+                
+                img.onerror = function() {
+                    this.style.display = 'none';
+                    this.parentNode.innerHTML = '<div style="width:100%; height:100%; display:flex; align-items:center; justify-content:center; background:#33262e; color:#b28b99;">📸 фото скоро будет</div>';
+                };
+
+                imgContainer.appendChild(img);
+                card.appendChild(imgContainer);
+
+                const captionDiv = document.createElement('div');
+                captionDiv.className = 'caption';
+                captionDiv.innerHTML = `
+                    <div class="date">${item.date}</div>
+                    <div class="place">${item.place}</div>
+                `;
+                card.appendChild(captionDiv);
+
+                grid.appendChild(card);
+            });
+        }
+
+        function openModal(src) {
+            const modal = document.getElementById('modal');
+            const modalImg = document.getElementById('modal-img');
+            modalImg.src = src;
+            modal.classList.add('active');
+        }
+
+        function showGif() {
+            const gifContainer = document.getElementById('gifContainer');
+            gifContainer.classList.add('show');
+            
+            setTimeout(() => {
+                gifContainer.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            }, 100);
+        }
+
+        function moveButton(btn) {
+            const maxX = window.innerWidth - btn.offsetWidth - 40;
+            const maxY = window.innerHeight - btn.offsetHeight - 40;
+            
+            const randomX = Math.max(20, Math.min(Math.random() * maxX, maxX));
+            const randomY = Math.max(20, Math.min(Math.random() * maxY, maxY));
+            
+            btn.style.position = 'fixed';
+            btn.style.left = randomX + 'px';
+            btn.style.top = randomY + 'px';
+            btn.style.zIndex = '1000';
+            btn.style.transform = 'scale(0.8)';
+            btn.textContent = 'неа';
+            
+            setTimeout(() => {
+                btn.style.transform = 'scale(1)';
+            }, 300);
+            
+            setTimeout(() => {
+                btn.textContent = btn.classList.contains('btn-no') ? 'Нет' : 'Да';
+            }, 1000);
+        }
+
+        function replaceNoWithYes() {
+            const container = document.getElementById('buttonsContainer');
+            const noBtn = document.getElementById('noBtn');
+            
+            // Удаляем кнопку "Нет"
+            noBtn.remove();
+            
+            // Создаем две новые кнопки "Да"
+            for (let i = 0; i < 2; i++) {
+                const newYesBtn = document.createElement('button');
+                newYesBtn.className = 'btn-yes2';
+                newYesBtn.textContent = 'Да';
+                newYesBtn.setAttribute('onclick', 'showGif()');
+                newYesBtn.setAttribute('onmouseover', 'moveButton(this)');
+                newYesBtn.setAttribute('ontouchstart', 'moveButton(this)');
+                container.appendChild(newYesBtn);
+            }
+        }
+
+        document.addEventListener('DOMContentLoaded', renderGrid);
+    </script>
+</body>
+</html>
